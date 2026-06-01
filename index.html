@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAVRM - Acesso Virtual a Hardware Movel</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Sistemas Operativos</p>
+          <h1 id="app-title">SAVRM</h1>
+          <p class="summary">
+            Sistema de Acesso Virtual a Recursos de Hardware Movel para demonstrar como o SO
+            intermedeia a camara e o microfone atraves de permissoes, drivers, buffers e chamadas
+            de sistema.
+          </p>
+        </div>
+
+        <div class="status-card" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <div>
+            <strong id="statusTitle">SO em espera</strong>
+            <p id="statusText">Inicia a sessao para pedir permissao ao navegador.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Demonstrador SAVRM">
+        <section class="device-panel" aria-label="Dispositivo virtual">
+          <div class="camera-area">
+            <video id="preview" autoplay playsinline muted></video>
+            <canvas id="snapshotCanvas" hidden></canvas>
+            <div class="placeholder" id="videoPlaceholder">
+              <strong>Dispositivo virtual inativo</strong>
+              <span>camara CMOS + microfone + DSP</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid" aria-label="Metricas do sistema operativo">
+            <article class="metric">
+              <span>CPU</span>
+              <strong id="cpuMetric">0%</strong>
+            </article>
+            <article class="metric">
+              <span>Memoria</span>
+              <strong id="memoryMetric">0 MB</strong>
+            </article>
+            <article class="metric">
+              <span>Latencia</span>
+              <strong id="latencyMetric">0 ms</strong>
+            </article>
+            <article class="metric">
+              <span>Buffers</span>
+              <strong id="bufferMetric">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Controlos e observacao do SO">
+          <div class="field-group">
+            <label for="cameraSelect">Camara</label>
+            <select id="cameraSelect">
+              <option value="">Camara padrao</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="microphoneSelect">Microfone</label>
+            <select id="microphoneSelect">
+              <option value="">Microfone padrao</option>
+            </select>
+          </div>
+
+          <div class="permission-box">
+            <div>
+              <span>Permissao de user space</span>
+              <strong id="permissionState">nao solicitada</strong>
+            </div>
+            <div>
+              <span>Modo do kernel</span>
+              <strong id="kernelState">bloqueado</strong>
+            </div>
+          </div>
+
+          <div class="audio-meter" aria-label="Nivel de audio">
+            <div class="meter-label">
+              <span>Buffer AudioRecord</span>
+              <strong id="audioPercent">0%</strong>
+            </div>
+            <div class="meter-track">
+              <div id="audioLevel" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="startBtn" type="button">Iniciar</button>
+            <button id="stopBtn" type="button" disabled>Parar</button>
+            <button id="snapshotBtn" type="button" disabled>Snapshot</button>
+            <button id="recordBtn" type="button" disabled>Gravar</button>
+          </div>
+
+          <div class="result-box" id="resultBox" aria-live="polite">
+            <p>Nenhuma captura feita ainda.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="os-grid" aria-label="Arquitetura do SAVRM">
+        <article class="layer-card active" id="layerApp">
+          <span>01</span>
+          <h2>Aplicacao</h2>
+          <p>Interface de estudo, captura e monitorizacao.</p>
+        </article>
+        <article class="layer-card" id="layerApi">
+          <span>02</span>
+          <h2>API / Middleware</h2>
+          <p>Camera2, AudioRecord e abstracao de dispositivo virtual.</p>
+        </article>
+        <article class="layer-card" id="layerKernel">
+          <span>03</span>
+          <h2>Kernel</h2>
+          <p>Permissoes, escalonamento, I/O e chamadas de sistema.</p>
+        </article>
+        <article class="layer-card" id="layerDriver">
+          <span>04</span>
+          <h2>Drivers</h2>
+          <p>V4L2, AudioFlinger, buffers e comunicacao com hardware.</p>
+        </article>
+        <article class="layer-card" id="layerHardware">
+          <span>05</span>
+          <h2>Hardware</h2>
+          <p>Sensor CMOS, microfone e DSP do dispositivo movel.</p>
+        </article>
+      </section>
+
+      <section class="trace-panel" aria-labelledby="trace-title">
+        <div class="trace-header">
+          <div>
+            <p class="eyebrow">Trace educacional</p>
+            <h2 id="trace-title">Chamadas de sistema observadas</h2>
+          </div>
+          <button id="clearTraceBtn" type="button">Limpar trace</button>
+        </div>
+        <ol class="trace-list" id="traceList"></ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estudo - 4. classe</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Exame 25 de junho</p>
+        <h1>Estudo 4. classe</h1>
+        <p class="subtitle">Cards, revisao e perguntas com respostas a escolher.</p>
+      </div>
+      <div class="scorebox" aria-live="polite">
+        <span id="scoreText">0/0</span>
+        <small>acertos no quiz</small>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="subject-strip" aria-label="Disciplinas">
+        <span>Disciplina</span>
+        <div id="subjectList" class="subject-list"></div>
+      </section>
+
+      <nav class="tabs" aria-label="Seccoes de estudo">
+        <button class="tab is-active" data-view="dashboard">Inicio</button>
+        <button class="tab" data-view="cards">Cards</button>
+        <button class="tab" data-view="quiz">Quiz</button>
+        <button class="tab" data-view="plano">Plano</button>
+        <button class="tab" data-view="exercicios">Exercicios</button>
+      </nav>
+
+      <section id="dashboard" class="view is-active">
+        <div class="panel hero-panel">
+          <div>
+            <h2 id="subjectTitle">Bom treino, uma resposta de cada vez.</h2>
+            <p>Escolhe um tema, revê os cards, depois faz o quiz. O site corrige logo e mostra a resposta certa quando for preciso.</p>
+          </div>
+          <div class="stats-grid">
+            <div>
+              <strong id="totalCards">0</strong>
+              <span>cards</span>
+            </div>
+            <div>
+              <strong id="totalQuestions">0</strong>
+              <span>perguntas</span>
+            </div>
+            <div>
+              <strong id="studyDays">0</strong>
+              <span>dias no plano</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>Temas</h2>
+            <p>Filtra o estudo pelo assunto da prova.</p>
+          </div>
+          <div id="topicList" class="topic-list"></div>
+        </section>
+      </section>
+
+      <section id="cards" class="view">
+        <div class="panel flashcard-panel">
+          <div class="section-head">
+            <h2>Cards de memoria</h2>
+            <p id="cardMeta">Carregando...</p>
+          </div>
+          <div class="toolbar">
+            <button class="icon-button" id="prevCard" aria-label="Card anterior" title="Card anterior">‹</button>
+            <button class="action-button" id="flipCard">Virar card</button>
+            <button class="icon-button" id="nextCard" aria-label="Proximo card" title="Proximo card">›</button>
+          </div>
+          <button id="flashcard" class="flashcard" aria-live="polite">
+            <span class="card-label" id="cardSide">Frente</span>
+            <span class="card-text" id="cardText">A carregar cards...</span>
+          </button>
+          <div class="card-actions">
+            <button class="ghost-button" id="markHard">Marcar dificil</button>
+            <button class="ghost-button" id="shuffleCards">Misturar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="view">
+        <div class="panel quiz-panel">
+          <div class="section-head">
+            <h2>Quiz com escolha multipla</h2>
+            <p id="quizMeta">Responde e ve a correcao logo a seguir.</p>
+          </div>
+          <div id="quizCard" class="quiz-card"></div>
+          <div class="toolbar">
+            <button class="ghost-button" id="restartQuiz">Recomecar</button>
+            <button class="action-button" id="nextQuestion">Proxima pergunta</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="plano" class="view">
+        <div class="panel">
+          <div class="section-head">
+            <h2>Plano de estudo</h2>
+            <p>Calendario ate ao exame.</p>
+          </div>
+          <div id="planTable" class="plan-table"></div>
+        </div>
+      </section>
+
+      <section id="exercicios" class="view">
+        <div class="panel">
+          <div class="section-head">
+            <h2>Exercicios</h2>
+            <p>Treino escrito para fazer no caderno.</p>
+          </div>
+          <div id="exerciseList" class="exercise-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
